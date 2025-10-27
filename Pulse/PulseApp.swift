@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct PulseApp: App {
+    @StateObject private var dataController = DataController()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView()
+                .environment(\.managedObjectContext, dataController.container.viewContext)
         }
     }
 }
