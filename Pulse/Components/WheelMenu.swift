@@ -58,7 +58,7 @@ private struct WheelSliceButton: View {
                     .fill(category.color.gradient)
                     .overlay(
                         WheelSliceShape(startAngle: startAngle, endAngle: endAngle)
-                            .strokeBorder(.white.opacity(0.15), lineWidth: 1)
+                            .stroke(Color.white.opacity(0.15), lineWidth: 1)
                     )
 
                 VStack(spacing: 6) {
@@ -67,7 +67,7 @@ private struct WheelSliceButton: View {
                     Text(category.title)
                         .font(.system(size: 16, weight: .medium))
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.white)
                 .position(
                     x: radius + textRadius * cos(midAngleRadians),
                     y: radius + textRadius * sin(midAngleRadians)

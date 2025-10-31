@@ -9,31 +9,31 @@ import SwiftUI
 
 struct SubWheelMenu: View {
     let category: MoodCategory
-    let onTap: (String) -> Void
-    let onLongPress: (String) -> Void
+    let onTap: (MoodSubcategory) -> Void
+    let onLongPress: (MoodSubcategory) -> Void
 
     var body: some View {
         GeometryReader { proxy in
             let minSide = min(proxy.size.width, proxy.size.height)
-            let anglePerSlice = 360.0 / Double(category.submoods.count)
+            let anglePerSlice = 360.0 / Double(category.subcategories.count)
             let outerRadius = minSide / 2
             let innerRadius = outerRadius * 0.65
 
             ZStack {
-                ForEach(Array(category.submoods.enumerated()), id: \.offset) { index, mood in
+                ForEach(Array(category.subcategories.enumerated()), id: \.element.id) { index, subcategory in
                     let startAngle = Angle(degrees: -90 + anglePerSlice * Double(index))
                     let endAngle = Angle(degrees: -90 + anglePerSlice * Double(index + 1))
 
                     SubWheelSlice(
-                        text: mood,
+                        subcategory: subcategory,
                         iconName: category.iconName,
                         startAngle: startAngle,
                         endAngle: endAngle,
                         outerRadius: outerRadius,
                         innerRadius: innerRadius,
                         color: category.color.opacity(0.92),
-                        onTap: { onTap(mood) },
-                        onLongPress: { onLongPress(mood) }
+                        onTap: { onTap(subcategory) },
+                        onLongPress: { onLongPress(subcategory) }
                     )
                 }
             }
@@ -43,7 +43,7 @@ struct SubWheelMenu: View {
 }
 
 private struct SubWheelSlice: View {
-    let text: String
+    let subcategory: MoodSubcategory
     let iconName: String
     let startAngle: Angle
     let endAngle: Angle
@@ -61,7 +61,7 @@ private struct SubWheelSlice: View {
                 .fill(color.gradient)
                 .overlay(
                     RingSliceShape(startAngle: startAngle, endAngle: endAngle, innerRadiusRatio: innerRadius / outerRadius)
-                        .strokeBorder(.white.opacity(0.12), lineWidth: 1)
+                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
                 )
                 .scaleEffect(isPressing ? 1.03 : 1)
 
@@ -95,11 +95,11 @@ private struct SubWheelSlice: View {
             VStack(spacing: 4) {
                 Image(systemName: iconName)
                     .font(.system(size: 18, weight: .medium))
-                Text(text)
+                Text(subcategory.title)
                     .font(.system(size: 14, weight: .semibold))
                     .multilineTextAlignment(.center)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.white)
             .lineLimit(2)
             .minimumScaleFactor(0.8)
             .position(position)

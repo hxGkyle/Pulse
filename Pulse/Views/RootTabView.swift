@@ -6,23 +6,23 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct RootTabView: View {
     var body: some View {
         TabView {
             NavigationStack {
                 MainMoodCircleView()
-                    .navigationBarTitleDisplayMode(.inline)
             }
             .tabItem {
-                Label("首页", systemImage: "heart.circle.fill")
+                Label("Home", systemImage: "heart.circle.fill")
             }
 
             NavigationStack {
                 HistoryView()
             }
             .tabItem {
-                Label("回顾", systemImage: "clock.fill")
+                Label("History", systemImage: "clock.fill")
             }
         }
     }
@@ -31,4 +31,5 @@ struct RootTabView: View {
 #Preview {
     RootTabView()
         .environment(\.managedObjectContext, DataController(inMemory: true).container.viewContext)
+        .environmentObject(MoodCategoryStore())
 }

@@ -6,7 +6,7 @@
 //
 
 import CoreData
-import SwiftUI
+import Combine
 
 final class DataController: ObservableObject {
     let container: NSPersistentContainer
@@ -17,6 +17,11 @@ final class DataController: ObservableObject {
 
         if inMemory {
             container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
+        }
+
+        if let description = container.persistentStoreDescriptions.first {
+            description.setOption(true as NSNumber, forKey: NSMigratePersistentStoresAutomaticallyOption)
+            description.setOption(true as NSNumber, forKey: NSInferMappingModelAutomaticallyOption)
         }
 
         container.loadPersistentStores { _, error in
@@ -71,7 +76,12 @@ private extension DataController {
         noteAttribute.attributeType = .stringAttributeType
         noteAttribute.isOptional = true
 
-        entity.properties = [idAttribute, timestampAttribute, categoryAttribute, subcategoryAttribute, noteAttribute]
+        let detailAttribute = NSAttributeDescription()
+        detailAttribute.name = "detail"
+        detailAttribute.attributeType = .stringAttributeType
+        detailAttribute.isOptional = true
+
+        entity.properties = [idAttribute, timestampAttribute, categoryAttribute, subcategoryAttribute, detailAttribute, noteAttribute]
 
         model.entities = [entity]
         return model

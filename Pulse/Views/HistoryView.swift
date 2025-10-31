@@ -38,10 +38,14 @@ struct HistoryView: View {
                     }
                     .onDelete(perform: deleteRecords)
                 }
+                #if os(iOS)
                 .listStyle(.insetGrouped)
+                #else
+                .listStyle(.inset)
+                #endif
             }
         }
-        .navigationTitle("情绪回顾")
+        .navigationTitle("History")
     }
 }
 
@@ -91,8 +95,13 @@ private struct HistoryRow: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(record.subcategory)
                         .font(.system(size: 17, weight: .semibold))
+                    if let detail = record.detail, !detail.isEmpty {
+                        Text(detail)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
                     Text(dateFormatter.string(from: record.timestamp))
-                        .font(.system(size: 14, weight: .medium))
+                        .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
 
@@ -123,9 +132,9 @@ private struct EmptyHistoryView: View {
             Image(systemName: "clock.badge.questionmark")
                 .font(.system(size: 48, weight: .medium))
                 .foregroundStyle(.secondary)
-            Text("暂无记录")
+            Text("No entries yet")
                 .font(.system(size: 20, weight: .semibold))
-            Text("在首页点击情绪轮盘即可创建第一条记录。")
+            Text("Tap the emotion wheel to capture your first emotion.")
                 .font(.system(size: 15))
                 .foregroundStyle(.secondary)
         }
