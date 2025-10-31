@@ -10,18 +10,14 @@ import SwiftUI
 struct SubMoodView: View {
     let category: MoodCategory
     let onDismiss: () -> Void
-    let onTap: (MoodSubcategory) -> Void
-    let onLongPress: (MoodSubcategory) -> Void
+    let onTap: (String) -> Void
+    let onLongPress: (String) -> Void
 
     @State private var animateIn = false
 
     var body: some View {
         GeometryReader { proxy in
             let minSide = min(proxy.size.width, proxy.size.height)
-            let horizontalPadding: CGFloat = 24
-            let availableWidth = proxy.size.width - horizontalPadding * 2
-            let diameter = min(minSide * 0.92, availableWidth)
-            let wheelVerticalOffset: CGFloat = 14
 
             ZStack {
                 Color.black.opacity(animateIn ? 0.35 : 0)
@@ -33,16 +29,15 @@ struct SubMoodView: View {
                         .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(.white)
 
-                    Text("Tap to log instantly, long press for more options")
+                    Text("选择具体感受（长按可添加备注）")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.85))
 
                     SubWheelMenu(category: category, onTap: onTap, onLongPress: onLongPress)
-                        .frame(width: diameter, height: diameter)
+                        .frame(width: minSide * 0.92, height: minSide * 0.92)
                         .shadow(color: category.color.opacity(0.4), radius: 18, x: 0, y: 12)
-                        .offset(y: wheelVerticalOffset)
                 }
-                .padding(.horizontal, horizontalPadding)
+                .padding(.horizontal, 24)
                 .padding(.vertical, 32)
                 .background(
                     Circle()
